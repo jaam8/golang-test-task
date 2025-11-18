@@ -1,0 +1,40 @@
+basePath: /api
+definitions:
+  handler.SaveNumReq:
+    properties:
+      num:
+        type: integer
+    type: object
+info:
+  contact: {}
+  description: golang test task
+  title: golang test task
+  version: 1.0.0
+paths:
+  /num:
+    post:
+      consumes:
+      - application/json
+      description: save num from request and returns all sorted nums in DB
+      parameters:
+      - description: save number request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handler.SaveNumReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              type: integer
+            type: array
+        "400":
+          description: Bad Request
+        "500":
+          description: Internal Server Error
+      summary: save num returns sorted nums
+swagger: "2.0"
